@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Kalkulator Simulasi Antrian</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Simulasi Antrian (Queue)</h1>
+
+    <form action="/hitung" method="POST">
+        <label>Jumlah Orang:</label>
+        <input type="number" name="jumlah_orang" required>
+
+        <label>Waktu Pelayanan per Orang (menit):</label>
+        <input type="number" name="waktu_pelayanan" required>
+
+        <button type="submit">Hitung</button>
+    </form>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if hasil %}
+    <div class="result">
+        <h2>Hasil Simulasi</h2>
+        <table>
+            <tr>
+                <th>Orang</th>
+                <th>Waktu Tunggu</th>
+                <th>Selesai Dilayani</th>
+            </tr>
+
+            {% for data in hasil %}
+            <tr>
+                <td>{{ data.orang }}</td>
+                <td>{{ data.tunggu }}</td>
+                <td>{{ data.selesai }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <p class="total">Total Waktu: {{ total }} menit</p>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
